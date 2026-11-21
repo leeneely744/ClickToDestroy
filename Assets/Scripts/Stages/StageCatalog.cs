@@ -14,7 +14,7 @@ public class StageCatalog : ScriptableObject
     /// </summary>
     public StageAsset GetNext(StageAsset current)
     {
-        if (stages == null)
+        if (stages == null || current == null)
         {
             return null;
         }
