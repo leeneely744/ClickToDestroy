@@ -108,7 +108,7 @@ public class TowerSelectPanel : Singleton<TowerSelectPanel>
             return;
         }
 
-        var towers = FindObjectsByType<TowerController>(FindObjectsSortMode.None);
+        var towers = FindObjectsByType<TowerController>();
         for (int i = 0; i < towers.Length; i++)
         {
             for (int j = i + 1; j < towers.Length; j++)

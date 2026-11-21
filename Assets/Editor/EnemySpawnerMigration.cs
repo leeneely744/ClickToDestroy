@@ -33,7 +33,9 @@ public static class EnemySpawnerMigration
 
     private static void BindRoutesInternal(bool forceRebind)
     {
-        var routes = Object.FindObjectsByType<Route>(FindObjectsSortMode.InstanceID);
+        // 生成されるアセット名（重複時の連番）を毎回同じにするため、名前順に並べる
+        var routes = Object.FindObjectsByType<Route>();
+        System.Array.Sort(routes, (a, b) => string.CompareOrdinal(a.name, b.name));
         if (routes.Length == 0)
         {
             EditorUtility.DisplayDialog("Bind Routes", "シーンに Route コンポーネントが見つかりません。", "OK");
