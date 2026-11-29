@@ -15,6 +15,12 @@ public class GameManager : Singleton<GameManager>
     private int initialMoney;
     private bool isGameActive;
 
+    /// <summary>シーンの拠点 HP。各コンポーネントはシーン検索せずここから取得する。</summary>
+    public ScoreBoard ScoreBoard => scoreBoard;
+
+    /// <summary>シーンの所持金。各コンポーネントはシーン検索せずここから取得する。</summary>
+    public Money Money => moneyUi;
+
     protected override void OnSingletonAwake()
     {
         CacheInitialValues();

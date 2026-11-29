@@ -16,6 +16,7 @@ MonoBehaviour:
   moveSpeed: 1.2
   isFlying: 1
   rewardMoney: 12
+  baseDamage: 3
   physicalResistance: 0.0
   magicalResistance: 0.0
   meleeAttack:

@@ -66,10 +66,10 @@ public class TowerController : MonoBehaviour, IStatusProvider
             attackRangeRenderer.enabled = false;
         }
 
-        moneyController = FindAnyObjectByType<Money>();
+        moneyController = GameManager.Instance != null ? GameManager.Instance.Money : null;
         if (moneyController == null)
         {
-            Debug.LogError("Money controller not found");
+            Debug.LogError("[TowerController] Money を GameManager から取得できません。GameManager の設定を確認してください。", this);
         }
 
         // レベルインデックスの決定

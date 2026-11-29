@@ -5,7 +5,6 @@ public class TowerSelectPanel : Singleton<TowerSelectPanel>
 {
     private Vector3 currentSpawnPosition;
     private TowerPlace currentTowerPlace;
-    private Money moneyController;
 
     [SerializeField] private GameObject bowTowerPrefab;
     [SerializeField] private GameObject magicTowerPrefab;
@@ -20,12 +19,6 @@ public class TowerSelectPanel : Singleton<TowerSelectPanel>
     protected override void OnSingletonAwake()
     {
         gameObject.SetActive(false);
-
-        moneyController = FindAnyObjectByType<Money>();
-        if (moneyController == null)
-        {
-            Debug.LogError("Money component not found. Please place Money UI (with Money.cs) in the scene.");
-        }
 
         SetCostText(bowCostText, bowTowerPrefab);
         SetCostText(magicCostText, magicTowerPrefab);
@@ -72,7 +65,15 @@ public class TowerSelectPanel : Singleton<TowerSelectPanel>
 
         int towerCost = towerComponent.GetBuildCost();
 
-        if (moneyController == null || !moneyController.SpendMoney(towerCost))
+        // Awake 時点では GameManager が未初期化の可能性があるため、使う時点で取得する
+        var moneyController = GameManager.Instance != null ? GameManager.Instance.Money : null;
+        if (moneyController == null)
+        {
+            Debug.LogError("[TowerSelectPanel] Money を GameManager から取得できません。GameManager の設定を確認してください。", this);
+            return;
+        }
+
+        if (!moneyController.SpendMoney(towerCost))
         {
             Debug.Log("Not enough money to place tower.");
             return;

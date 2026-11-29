@@ -14,6 +14,7 @@ public class EnemyController : MonoBehaviour, IStatusProvider
 
     private int hp = 30;
     private int rewardMoney = 20;
+    private int baseDamage = 10;
     private bool isFlying = false;
 
     private bool hasRemovedFromSpawner;
@@ -38,16 +39,24 @@ public class EnemyController : MonoBehaviour, IStatusProvider
 
     private void Start()
     {
-        scoreBoard = FindAnyObjectByType<ScoreBoard>();
-        if (scoreBoard == null)
+        var gameManager = GameManager.Instance;
+        if (gameManager == null)
         {
-            Debug.LogError("ScoreBoard not found");
+            Debug.LogError("[EnemyController] GameManager がシーンに存在しません。", this);
         }
-
-        moneyController = FindAnyObjectByType<Money>();
-        if (moneyController == null)
+        else
         {
-            Debug.LogError("Money controller not found");
+            scoreBoard = gameManager.ScoreBoard;
+            if (scoreBoard == null)
+            {
+                Debug.LogError("[EnemyController] GameManager に ScoreBoard が設定されていません。", this);
+            }
+
+            moneyController = gameManager.Money;
+            if (moneyController == null)
+            {
+                Debug.LogError("[EnemyController] GameManager に Money が設定されていません。", this);
+            }
         }
 
         // Remember initial scale so we can flip left/right without resetting the intended size
@@ -64,6 +73,7 @@ public class EnemyController : MonoBehaviour, IStatusProvider
             speed = enemyData.moveSpeed;
             isFlying = enemyData.isFlying;
             rewardMoney = enemyData.rewardMoney;
+            baseDamage = enemyData.baseDamage;
 
             // 攻撃関連も EnemyAttackController に適用
             if (attackController != null)
@@ -161,7 +171,10 @@ public class EnemyController : MonoBehaviour, IStatusProvider
 
             if (currentWaypointIndex >= waypoints.Length)
             {
-                scoreBoard?.CalcHp(10);
+                if (scoreBoard != null)
+                {
+                    scoreBoard.CalcHp(baseDamage);
+                }
                 NotifySpawnerRemoved();
                 Destroy(gameObject);
             }
@@ -288,7 +301,6 @@ public class EnemyController : MonoBehaviour, IStatusProvider
             return;
         }
 
-        float ratio = maxHp > 0 ? Mathf.Clamp01((float)hp / maxHp) : 0f;
-        healthBar.SetRatio(ratio);
+        healthBar.SetHealth(hp, maxHp);
     }
 }

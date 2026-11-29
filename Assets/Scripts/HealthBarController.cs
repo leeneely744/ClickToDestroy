@@ -23,4 +23,10 @@ public class HealthBarController : MonoBehaviour
     {
         ratio = value;
     }
+
+    /// <summary>現在 HP と最大 HP から比率を計算して設定する。maxHp が 0 以下なら空にする。</summary>
+    public void SetHealth(int currentHp, int maxHp)
+    {
+        SetRatio(maxHp > 0 ? Mathf.Clamp01((float)currentHp / maxHp) : 0f);
+    }
 }

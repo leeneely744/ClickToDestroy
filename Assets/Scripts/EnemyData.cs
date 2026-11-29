@@ -26,6 +26,8 @@ public class EnemyData : ScriptableObject
     public float moveSpeed;
     public bool isFlying;
     public int rewardMoney;
+    [Tooltip("ゴール到達時に拠点 HP へ与えるダメージ")]
+    [Min(0)] public int baseDamage = 10;
 
     [Header("Defense")]
     [Range(0f, 1f)] public float physicalResistance;

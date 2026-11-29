@@ -346,7 +346,6 @@ public class HeroController : MonoBehaviour, IDefender, IStatusProvider
             return;
         }
 
-        float ratio = maxHp > 0 ? (float)currentHp / maxHp : 0f;
-        healthBar.SetRatio(ratio);
+        healthBar.SetHealth(currentHp, maxHp);
     }
 }

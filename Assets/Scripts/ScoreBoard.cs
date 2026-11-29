@@ -15,7 +15,8 @@ public class ScoreBoard : MonoBehaviour
 
     public void CalcHp(int damage)
     {
-        hp -= damage;
+        // 表示がマイナスにならないよう 0 で止める（ボスの即敗北ダメージ 9999 など）
+        hp = Mathf.Max(0, hp - damage);
         UpdateHpText();
         if (hp <= 0)
         {

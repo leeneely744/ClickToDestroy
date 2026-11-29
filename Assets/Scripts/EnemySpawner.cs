@@ -13,24 +13,18 @@ public class EnemySpawner : MonoBehaviour
 
     private int activeEnemies = 0;
 
-    private void Awake()
-    {
-        if (scoreBoard == null)
-        {
-            scoreBoard = FindAnyObjectByType<ScoreBoard>();
-        }
-
-        if (scoreBoard == null)
-        {
-            Debug.LogError("EnemySpawner: ScoreBoard がシーンに存在しません。", this);
-            enabled = false;
-        }
-    }
-
     private void Start()
     {
-        if (!enabled)
+        // Inspector 未設定時は GameManager から取得する（Awake 順に依存しないよう Start で行う）
+        if (scoreBoard == null && GameManager.Instance != null)
         {
+            scoreBoard = GameManager.Instance.ScoreBoard;
+        }
+
+        if (scoreBoard == null)
+        {
+            Debug.LogError("EnemySpawner: ScoreBoard が Inspector にも GameManager にも設定されていません。", this);
+            enabled = false;
             return;
         }
 
